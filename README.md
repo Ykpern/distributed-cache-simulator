@@ -8,20 +8,28 @@ A sharded cache has to manage time-based expiry as well as placement across node
 
 The core cache hashes keys to shard indices and applies expiration times. The consistent-hashing model constructs a sorted ring of virtual nodes, maps hash positions to owners, then compares owners before and after adding one node and samples distribution using synthetic keys.
 
-```mermaid
-flowchart TD
-    A["Cache operations and node count"]
-    B["Simulate sharded TTL cache"]
-    C["Compare consistent-hash rings"]
-    D["Hit rate and remapping report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
-```
+### Consistent-hash ring comparison
 
-The two branches use the same input. `consistent_hashing.py` contributes its own findings to the report assembled by `cache_replay.py`, so the results can be inspected side by side.
+The ring comparison maps the same sample key set onto two virtual-node rings and counts owner changes after adding a node.
+
+```mermaid
+flowchart LR
+    A["Current node count"] --> B["Hash each virtual node and sort ring"]
+    A --> C["Build second ring with one extra node"]
+    D["Distinct cache keys"] --> E["Hash key to ring coordinate"]
+    E --> F["Binary-search current ring"]
+    B --> F
+    E --> G["Binary-search scaled ring"]
+    C --> G
+    F --> H{"Owner differs between rings?"}
+    G --> H
+    H -->|Yes| I["Count remapped key"]
+    H -->|No| J["Count unchanged key"]
+    C --> K["Sample ownership of 1000 synthetic keys"]
+    I --> L["Scale-out placement report"]
+    J --> L
+    K --> L
+```
 
 ## Getting started
 
