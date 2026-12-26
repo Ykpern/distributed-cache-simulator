@@ -1,0 +1,62 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "nodes": 3,
+      "operations": [
+        {
+          "op": "set",
+          "key": "a",
+          "value": "x",
+          "ttl": 3,
+          "time": 0
+        },
+        {
+          "op": "get",
+          "key": "a",
+          "time": 1
+        },
+        {
+          "op": "get",
+          "key": "a",
+          "time": 3
+        },
+        {
+          "op": "get",
+          "key": "missing",
+          "time": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "nodes": 3,
+      "operations": [
+        {
+          "op": "set",
+          "key": "a",
+          "value": "x",
+          "ttl": 3,
+          "time": 0
+        },
+        {
+          "op": "get",
+          "key": "a",
+          "time": 1
+        },
+        {
+          "op": "get",
+          "key": "a",
+          "time": 3
+        },
+        {
+          "op": "get",
+          "key": "missing",
+          "time": 4
+        }
+      ]
+    }
+  }
+]
